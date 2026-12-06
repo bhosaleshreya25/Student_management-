@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <div>
+            <h1>Student Management System</h1>
+            <p>REST API | Node.js, Express.js & MongoDB</p>
+        </div>
+        <span id="dbStatus" class="status">
+            Connecting...
+        </span>
+    </header>
+
+    <main class="container">
+
+        <section class="summary">
+            <div class="summary-card">
+                <p>Total Students</p>
+                <h2 id="totalStudents">0</h2>
+            </div>
+
+            <div class="summary-card">
+                <p>Database</p>
+                <h2>MongoDB</h2>
+            </div>
+
+            <div class="summary-card">
+                <p>API Operations</p>
+                <h2>CRUD</h2>
+            </div>
+        </section>
+
+        <div id="message" role="status" aria-live="polite"></div>
+
+        <section class="card">
+
+            <h2 id="formTitle">Add New Student</h2>
+            <p class="subtitle">
+                Enter student information to create a record.
+            </p>
+
+            <form id="studentForm">
+
+                <input type="hidden" id="studentId">
+
+                <div class="form-grid">
+
+                    <div class="field">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name"
+                               placeholder="Enter full name" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="prn">PRN Number</label>
+                        <input type="text" id="prn"
+                               placeholder="Enter 12-digit PRN"
+                               pattern="[0-9]{12}"
+                               maxlength="12"
+                               inputmode="numeric" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email"
+                               placeholder="student@example.com" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="course">Course</label>
+                        <select id="course" required>
+                            <option value="">Select Course</option>
+                            <option>CSE AI & ML</option>
+                            <option>Computer Engineering</option>
+                            <option>Information Technology</option>
+                            <option>AI & DS</option>
+                            <option>Mechanical Engineering</option>
+                            <option>Electronics Engineering</option>
+                            <option>Civil Engineering</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="year">Academic Year</label>
+                        <select id="year" required>
+                            <option value="">Select Year</option>
+                            <option value="1">First Year</option>
+                            <option value="2">Second Year</option>
+                            <option value="3">Third Year</option>
+                            <option value="4">Final Year</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="division">Division</label>
+                        <select id="division" required>
+                            <option value="">Select Division</option>
+                            <option>A</option>
+                            <option>B</option>
+                            <option>C</option>
+                            <option>D</option>
+                            <option>E</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="cgpa">CGPA</label>
+                        <input type="number" id="cgpa"
+                               placeholder="Enter CGPA"
+                               min="0" max="10"
+                               step="0.01" required>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="submitBtn"
+                            class="btn primary">
+                        Add Student
+                    </button>
+
+                    <button type="button" id="cancelBtn"
+                            class="btn secondary" hidden>
+                        Cancel Edit
+                    </button>
+
+                    <button type="reset" id="clearBtn"
+                            class="btn secondary">
+                        Clear Form
+                    </button>
+                </div>
+
+            </form>
+        </section>
+
+        <section class="card">
+
+            <div class="table-header">
+                <div>
+                    <h2>Student Records</h2>
+                    <p class="subtitle">
+                        View and manage registered students.
+                    </p>
+                </div>
+
+                <div class="table-actions">
+                    <input type="search" id="search"
+                           placeholder="Search students..."
+                           aria-label="Search students">
+
+                    <button id="refreshBtn" class="btn primary">
+                        Refresh
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Sr. No.</th>
+                            <th>Name</th>
+                            <th>PRN</th>
+                            <th>Email</th>
+                            <th>Course</th>
+                            <th>Year</th>
+                            <th>Division</th>
+                            <th>CGPA</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentTable">
+                        <tr>
+                            <td colspan="9" class="empty">
+                                Loading student records...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Student Management REST API </p>
+        
+    </footer>
+
+</body>
+</html>
